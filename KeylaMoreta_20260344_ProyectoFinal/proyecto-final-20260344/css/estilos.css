@@ -1,0 +1,81 @@
+/* Paleta de Astra (4 colores) */
+:root { --azul: #1c87f3; --claro: #a9d8ff; --crema: #fff7e9; --lima: #c7ff03; }
+
+/* Selectores de etiqueta. border-box: el ancho incluye padding y borde */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Montserrat", sans-serif; line-height: 1.6; color: var(--azul); background: var(--crema); }
+/* Tipografía propia para el h1 (archivo en la carpeta fonts) */
+@font-face { font-family: "Obviously Super"; src: url("../fonts/obviously-super.otf") format("opentype"); font-display: swap; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-family: "Obviously Super", sans-serif; font-weight: 400; }
+h2, h3 { font-family: "Montserrat", sans-serif; font-weight: 700; }
+h1 { font-size: 2.5rem; }
+img { max-width: 100%; height: auto; }
+a { color: var(--azul); }
+a:hover { background: var(--lima); }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+/* Position sticky: el menú se queda arriba al bajar */
+header { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 8px 24px; background: var(--crema); border-bottom: 4px solid var(--claro); }
+.logo { width: 110px; }
+/* Selectores descendientes */
+nav ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+nav a { display: block; padding: 6px 10px; border-radius: 20px; text-decoration: none; font-weight: 700; }
+nav a[aria-current] { background: var(--claro); }
+
+/* Selector de id */
+#hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 32px; border-radius: 24px; background: var(--claro); }
+#hero div { flex: 1 1 300px; }
+#hero p { color: var(--azul); font-weight: 700; }
+#hero img { flex: 1 1 220px; max-width: 360px; margin: 0 auto; }
+.boton { display: inline-block; padding: 10px 20px; border: 2px solid var(--azul); border-radius: 30px; background: var(--azul); color: var(--crema); text-decoration: none; font-weight: 700; }
+.boton:hover { background: var(--lima); color: var(--azul); }
+
+/* Flexbox: flex-wrap baja los elementos cuando no caben */
+.fila { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+.tarjeta, .proyecto { flex: 1 1 250px; padding: 16px; border: 3px solid var(--claro); border-radius: 18px; }
+/* Pseudoclases estructurales */
+.tarjeta:nth-child(2) { border-color: var(--lima); }
+tbody tr:nth-child(even) { background: var(--claro); font-weight: 700; }
+
+.columna { flex: 1 1 300px; margin: 0; }
+.principal { flex: 3 1 400px; }
+aside { flex: 1 1 200px; align-self: flex-start; padding: 16px; border: 3px dashed var(--azul); border-radius: 18px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; border: 1px solid var(--claro); text-align: left; }
+th { background: var(--azul); color: var(--crema); }
+
+/* Etiqueta "Nuevo": absolute se ubica respecto a la tarjeta relative */
+.proyecto { position: relative; }
+.proyecto img { width: 100%; border-radius: 10px; }
+.nuevo { position: absolute; top: -10px; right: -6px; padding: 4px 12px; border-radius: 20px; background: var(--lima); font-weight: 700; }
+
+footer { padding: 16px; text-align: center; background: var(--azul); color: var(--crema); }
+footer a { margin: 0 8px; color: var(--crema); }
+footer a:hover { color: var(--azul); }
+
+/* Tarjetas clicables (inicio y proyectos) */
+.tarjeta > a, .proyecto > a { display: block; color: inherit; text-decoration: none; }
+.tarjeta > a:hover, .proyecto > a:hover { background: none; }
+.tarjeta:hover, .proyecto:hover { border-color: var(--lima); }
+.portada { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; background: var(--claro); }
+
+/* Galerías: ocultas hasta que se elige una (:target = la sección del enlace #id) */
+.galeria { display: none; margin-top: 32px; scroll-margin-top: 90px; }
+.galeria:target { display: block; }
+.rejilla { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.rejilla img { flex: 1 1 220px; max-width: 450px; border: 3px solid var(--claro); border-radius: 14px; }
+
+/* Imágenes de las columnas (Sobre mí y Contacto) */
+.columna img { border: 4px solid var(--claro); border-radius: 24px; }
+.foto-perfil img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 35% center; }
+.columna figcaption { margin-top: 8px; text-align: center; font-weight: 700; }
+
+/* El logo no cambia de fondo al pasar el mouse */
+header > a:hover { background: none; }
+
+/* Manual de marca: una página por fila para que se lea el texto */
+.rejilla.una img { flex-basis: 100%; max-width: 100%; }
+
+/* Logo del inicio, centrado */
+.logocentro { display: block; width: 300px; margin: 0 auto 24px; }
