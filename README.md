@@ -2,7 +2,7 @@
 
 **Estudiante:** Keyla Moreta  
 **Matrícula:** 20260344  
-**Grupo:** (escribe aquí tu grupo, por ejemplo SDE-4)  
+**Grupo:**  
 **Tema:** Portafolio profesional  
 **Opción de maquetación:** B (Solo Flexbox)
 
